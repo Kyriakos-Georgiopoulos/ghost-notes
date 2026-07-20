@@ -1,0 +1,33 @@
+<svg width="620" height="180" viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="150" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <filter id="glyphShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#312E81" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Icon -->
+  <g transform="translate(15 15)">
+    <rect x="0" y="0" width="150" height="150" rx="34" fill="url(#bg)"/>
+    <g transform="translate(75 75) scale(0.36) translate(-269 -264)" filter="url(#glyphShadow)">
+      <path d="M 188 150 L 314 150 L 362 198 L 362 340
+               Q 331 412 300 340 Q 269 412 238 340 Q 207 412 176 340
+               L 176 162 Q 176 150 188 150 Z" fill="#ffffff"/>
+      <path d="M 314 150 L 362 198 L 314 198 Z" fill="#E0E7FF"/>
+      <circle cx="234" cy="238" r="12" fill="#312E81"/>
+      <circle cx="298" cy="238" r="12" fill="#312E81"/>
+      <rect x="202" y="280" width="134" height="11" rx="5.5" fill="#6366F1"/>
+      <rect x="202" y="308" width="92"  height="11" rx="5.5" fill="#A855F7"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="192" y="112"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="62" letter-spacing="-1">
+    <tspan font-weight="700" fill="#1E1B4B">Ghost</tspan><tspan font-weight="700" fill="#6366F1"> Notes</tspan>
+  </text>
+</svg>

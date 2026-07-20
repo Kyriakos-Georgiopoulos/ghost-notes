@@ -1,0 +1,17 @@
+<svg width="256" height="256" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Versatile mark: opaque glyph with light details, reads on any background.
+       Recolor by changing the two fills marked below. -->
+  <g transform="translate(256 256) scale(1.32) translate(-269 -256)">
+    <!-- Sheet silhouette (main color) -->
+    <path d="M 188 150 L 314 150 L 362 198 L 362 340
+             Q 331 412 300 340 Q 269 412 238 340 Q 207 412 176 340
+             L 176 162 Q 176 150 188 150 Z" fill="#6366F1"/>
+    <!-- Folded corner (main color, darker) -->
+    <path d="M 314 150 L 362 198 L 314 198 Z" fill="#4F46E5"/>
+    <!-- Eyes and note lines (light) -->
+    <circle cx="234" cy="238" r="12" fill="#ffffff"/>
+    <circle cx="298" cy="238" r="12" fill="#ffffff"/>
+    <rect x="202" y="280" width="134" height="11" rx="5.5" fill="#ffffff"/>
+    <rect x="202" y="308" width="92"  height="11" rx="5.5" fill="#ffffff" opacity="0.85"/>
+  </g>
+</svg>

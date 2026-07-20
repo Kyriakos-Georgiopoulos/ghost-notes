@@ -1,0 +1,45 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.3" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glyphShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#312E81" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- App icon background (macOS style rounded square) -->
+  <rect x="0" y="0" width="512" height="512" rx="114" fill="url(#bg)"/>
+  <rect x="0" y="0" width="512" height="512" rx="114" fill="url(#sheen)"/>
+
+  <!-- Ghost-note glyph, scaled and centered -->
+  <g transform="translate(256 256) scale(1.25) translate(-269 -264)" filter="url(#glyphShadow)">
+    <!-- Sheet body: dog-eared top-right corner, wavy ghost hem at the bottom -->
+    <path d="M 188 150
+             L 314 150
+             L 362 198
+             L 362 340
+             Q 331 412 300 340
+             Q 269 412 238 340
+             Q 207 412 176 340
+             L 176 162
+             Q 176 150 188 150 Z"
+          fill="#ffffff"/>
+
+    <!-- Folded corner -->
+    <path d="M 314 150 L 362 198 L 314 198 Z" fill="#E0E7FF"/>
+
+    <!-- Eyes -->
+    <circle cx="234" cy="238" r="12" fill="#312E81"/>
+    <circle cx="298" cy="238" r="12" fill="#312E81"/>
+
+    <!-- Note lines -->
+    <rect x="202" y="280" width="134" height="11" rx="5.5" fill="#6366F1"/>
+    <rect x="202" y="308" width="92"  height="11" rx="5.5" fill="#A855F7"/>
+  </g>
+</svg>

@@ -2,6 +2,11 @@ import AppKit
 
 /// App lifecycle: registers global hotkeys at launch, flushes notes on quit,
 /// and keeps the app alive with its window closed so hotkeys keep working.
+///
+/// Marked `@MainActor` because every AppKit delegate callback arrives on the
+/// main thread anyway. Stating that lets the delegate call the main-actor
+/// singletons directly instead of wrapping each call in a `Task`.
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -15,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Reopen the window when the Dock icon is clicked and nothing is visible.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if !flag {
-            Task { @MainActor in WindowController.shared.showWindow() }
+            WindowController.shared.showWindow()
         }
         return true
     }
@@ -28,6 +33,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Hotkeys
 
+    /// Hotkey actions are invoked from a Carbon C callback, which the compiler
+    /// treats as non-isolated, so each action hops back to the main actor before
+    /// touching main-actor state.
     private func registerGlobalHotKeys() {
         let manager = GlobalHotKeyManager.shared
         let modifiers = AppConfiguration.presenterModifiers

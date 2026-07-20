@@ -3,7 +3,7 @@ import Carbon.HIToolbox
 
 /// Modifier flags for a global hotkey, wrapping Carbon's bit masks in a type
 /// that reads like `[.control, .option, .command]` instead of raw OR-ing.
-struct HotKeyModifiers: OptionSet {
+struct HotKeyModifiers: OptionSet, Sendable {
     let rawValue: UInt32
 
     static let command = HotKeyModifiers(rawValue: UInt32(cmdKey))

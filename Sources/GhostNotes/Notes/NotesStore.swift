@@ -1,16 +1,17 @@
-import AppKit
+import Foundation
 import Combine
 
 /// The app's notes state, observed by SwiftUI. Single shared instance so the
 /// menu, the views, and the app delegate all see the same data.
 ///
-/// Only ever touched from the main thread (SwiftUI views and AppKit delegate
-/// callbacks), which is why it is a plain ObservableObject rather than an actor.
+/// Isolated to the main actor. Every mutation happens where SwiftUI reads it,
+/// so there is no cross-thread access to reason about and no need for locks.
 ///
 /// Edits update memory immediately (so the UI and title react at once) but
 /// coalesce disk writes: instead of encoding the whole file on every keystroke,
 /// a save is scheduled a short moment after the last edit. Structural changes
 /// (add, delete) and app termination flush right away so nothing is lost.
+@MainActor
 final class NotesStore: ObservableObject {
     static let shared = NotesStore()
 
@@ -18,21 +19,15 @@ final class NotesStore: ObservableObject {
     @Published var selectedID: UUID?
 
     private let persistence = NotePersistence()
-    private var pendingSave: DispatchWorkItem?
+
+    /// The in-flight debounced save. Replaced (and cancelled) on every edit, so
+    /// only the last edit in a burst actually reaches disk.
+    private var saveTask: Task<Void, Never>?
 
     private init() {
         notes = persistence.load()
         if notes.isEmpty { notes.append(Note()) }
         selectedID = notes.first?.id
-
-        // Last line of defense so a debounced edit is not lost on quit.
-        NotificationCenter.default.addObserver(
-            forName: NSApplication.willTerminateNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            self?.flush()
-        }
     }
 
     // MARK: - Mutations
@@ -68,22 +63,28 @@ final class NotesStore: ObservableObject {
 
     // MARK: - Persistence timing
 
-    /// Write immediately and cancel any pending debounced save.
+    /// Write immediately and cancel any pending debounced save. Used for
+    /// structural changes and on quit, where losing the last edit is not
+    /// acceptable.
     func flush() {
-        pendingSave?.cancel()
-        pendingSave = nil
+        saveTask?.cancel()
+        saveTask = nil
         persistence.save(notes)
     }
 
     /// Push the disk write out to `saveDebounce` after the latest edit.
+    ///
+    /// The write runs on the main actor on purpose. The notes file is a few KB,
+    /// so the atomic write is sub-millisecond, and staying on the actor keeps it
+    /// serialized with `flush()`. Moving it to a background task would buy
+    /// nothing measurable and open a window where a late background write could
+    /// clobber a newer `flush()`.
     private func scheduleSave() {
-        pendingSave?.cancel()
-        let work = DispatchWorkItem { [weak self] in
-            guard let self else { return }
+        saveTask?.cancel()
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(AppConfiguration.saveDebounce))
+            guard !Task.isCancelled, let self else { return }
             self.persistence.save(self.notes)
-            self.pendingSave = nil
         }
-        pendingSave = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + AppConfiguration.saveDebounce, execute: work)
     }
 }

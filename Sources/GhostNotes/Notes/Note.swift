@@ -2,7 +2,7 @@ import Foundation
 
 /// A single note. The text is the source of truth; `title` and `preview` are
 /// derived on demand so there is nothing to keep in sync.
-struct Note: Identifiable, Codable, Equatable {
+struct Note: Identifiable, Codable, Equatable, Sendable {
     let id: UUID
     var text: String
     var modified: Date

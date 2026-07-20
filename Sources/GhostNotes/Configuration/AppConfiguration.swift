@@ -3,7 +3,7 @@ import Foundation
 /// A single app you can jump to with a global hotkey while presenting.
 /// Bundle ID is used rather than a name because it is stable across locales
 /// and versions. Find one with: `osascript -e 'id of app "App Name"'`.
-struct PresenterTarget {
+struct PresenterTarget: Sendable {
     let name: String
     let bundleID: String
     let hotKey: KeyCode

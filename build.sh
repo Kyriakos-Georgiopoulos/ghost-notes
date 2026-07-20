@@ -16,8 +16,8 @@ set -euo pipefail
 APP_NAME="GhostNotes"
 DISPLAY_NAME="Ghost Notes"
 BUNDLE_ID="com.ghostnotes.GhostNotes"   # change to a domain you control before distributing
-VERSION="1.0.0"
-BUILD_NUMBER="1"
+VERSION="1.1.0"
+BUILD_NUMBER="2"
 MIN_MACOS="13.0"
 COPYRIGHT="Copyright (c) 2026 Kyriakos Georgiopoulos. MIT License."
 
